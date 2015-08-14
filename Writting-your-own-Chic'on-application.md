@@ -1,6 +1,6 @@
 As long as you know a bit of php and the Chic'on ecosystem, you can easily write your own application.
 
-## 1 - Requuired informations and files
+## 1 - Required informations and files
 
 ## 2 - The xml file
 
