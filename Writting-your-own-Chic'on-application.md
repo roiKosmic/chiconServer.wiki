@@ -51,3 +51,7 @@ More information [Here](https://github.com/roiKosmic/chiconCube/wiki/Chic%27on-S
 ## 4 - The exec script
 
 ## 5 - Reviewing an example (Demo application)
+
+## 6 - Adding your application to your own Chic'on application cloud
+
+## 7 - Adding your application to www.chicon.fr
