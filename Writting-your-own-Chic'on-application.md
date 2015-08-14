@@ -29,7 +29,7 @@ Applications files:
             <led id=2 type="">
                 <description>Blink led to indicate blablabla</description>
             </led>
-       <\ledList>
+       </ledList>
    </application>
 ```
 
