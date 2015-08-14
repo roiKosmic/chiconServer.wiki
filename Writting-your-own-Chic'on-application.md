@@ -1,4 +1,5 @@
 As long as you know a bit of php and the Chic'on ecosystem, you can easily write your own application.
+More information on the Chic'on smart lamp protocol [Here]( https://github.com/roiKosmic/chiconCube/wiki/Chic%27on-Smart-Lamp-Protocol-Description)
 
 ## 1 - Required informations and files
 
@@ -7,8 +8,8 @@ You will need following information and files to create and add any new applicat
 Application information:
  * Application name
  * Application description
- * Application led list and type
- * Application leds description
+ * Application ledGroup list and type
+ * Application ledGroups description
  * Application execution frequency  
 Those information must be summarized in an xml file (application_name.xml)  
  
@@ -25,24 +26,25 @@ The xml file describes all the information of your application. It must have the
 ```xml
    <application name=myApplication frequency=600000 icon="myApp.png"  cfg="config_myapp.php" exec="run_myapp.php">   
       <description>My first Chic'on application</description>   
-       <ledList>
-            <led id=1 type="LTYPE_FADDING">
+       <ledGroupList>
+            <ledGroup id=1 type="LTYPE_FADDING">
                 <description>RGB led to indicate blablabla</description>
-            </led>
-            <led id=2 type="LTYPE_BLINKING">
+            </ledGroup>
+            <ledGroup id=2 type="LTYPE_BLINKING">
                 <description>Blink led to indicate blablabla</description>
-            </led>
-       </ledList>
+            </ledGroup>
+       </ledGroupList>
    </application>
 ```
 
-For led, type attribute can be:
-LTYPE_BINARY : A led able to be on or off
-LTYPE_TRICOLOR : A led able to go off, green, orange, red
-LTYPE_FADDING : A RGB led
-LTYPE_BLINKING : A led blinking
-LTYPE_BRIGHTNESS : A led going varying its intensity
+For ledGroup, type attribute can be:
+ * LTYPE_BINARY : A led able to be on or off
+ * LTYPE_TRICOLOR : A led able to go off, green, orange, red
+ * LTYPE_FADDING : A RGB led
+ * LTYPE_BLINKING : A led blinking
+ * LTYPE_BRIGHTNESS : A led going varying its intensity
 
+More information [Here](https://github.com/roiKosmic/chiconCube/wiki/Chic%27on-Smart-Lamp-Protocol-Description#led-group-values)
 
 ## 3 - The config script
 
