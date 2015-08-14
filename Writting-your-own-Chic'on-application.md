@@ -19,9 +19,9 @@ Applications files:
  * Application execution php script
 
 ## 2 - The xml file
-
-   `<application name=myApplication frequency=600000 icon="myApp.png"  cfg="config_myapp.php" exec="run_myapp.php">`
-   `    <description>My first Chic'on application</description>
+```xml
+   `<application name=myApplication frequency=600000 icon="myApp.png"  cfg="config_myapp.php" exec="run_myapp.php">`   
+   `   <description>My first Chic'on application</description>`   
    `    <ledList>`
    `         <led id=1 type="">`
    `             <description>RGB led to indicate blablabla</description>`
