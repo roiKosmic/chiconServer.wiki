@@ -2,15 +2,17 @@ As long as you know a bit of php and the Chic'on ecosystem, you can easily write
 
 ## 1 - Required informations and files
 
-You will need following information and files to create and add any new application to the Chic'on application cloud.  
-Application information.
+You will need following information and files to create and add any new application to the Chic'on application cloud.
+  
+Application information:
  * Application name
  * Application description
  * Application led list and type
  * Application leds description
- * Application execution frequency
+ * Application execution frequency  
 Those information must be summarized in an xml file (application_name.xml)  
-Applications file
+ 
+Applications files:
  * Application xml
  * Application icon 
  * Application config php script
