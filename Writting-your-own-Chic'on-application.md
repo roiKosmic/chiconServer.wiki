@@ -19,19 +19,30 @@ Applications files:
  * Application execution php script
 
 ## 2 - The xml file
+
+The xml file describes all the information of your application. It must have the following format:
+
 ```xml
    <application name=myApplication frequency=600000 icon="myApp.png"  cfg="config_myapp.php" exec="run_myapp.php">   
       <description>My first Chic'on application</description>   
        <ledList>
-            <led id=1 type="">
+            <led id=1 type="LTYPE_FADDING">
                 <description>RGB led to indicate blablabla</description>
             </led>
-            <led id=2 type="">
+            <led id=2 type="LTYPE_BLINKING">
                 <description>Blink led to indicate blablabla</description>
             </led>
        </ledList>
    </application>
 ```
+
+For led, type attribute can be:
+LTYPE_BINARY : A led able to be on or off
+LTYPE_TRICOLOR : A led able to go off, green, orange, red
+LTYPE_FADDING : A RGB led
+LTYPE_BLINKING : A led blinking
+LTYPE_BRIGHTNESS : A led going varying its intensity
+
 
 ## 3 - The config script
 
