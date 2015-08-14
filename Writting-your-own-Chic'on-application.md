@@ -44,7 +44,7 @@ For ledGroup, type attribute can be:
  * LTYPE_BLINKING : A led blinking
  * LTYPE_BRIGHTNESS : A led going varying its intensity
 
-More information [Here](https://github.com/roiKosmic/chiconCube/wiki/Chic%27on-Smart-Lamp-Protocol-Description#led-group-values)
+More information [Here](https://github.com/roiKosmic/chiconCube/wiki/Chic%27on-Smart-Lamp-Protocol-Description##3-led-group-values)
 
 ## 3 - The config script
 
