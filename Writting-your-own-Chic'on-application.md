@@ -64,7 +64,7 @@ function configure($args){
 ```
 As long as the configure function return null, the chicon application clouds recall the function config with the arguments posted by the configuration form.
 When it returns the configuration string in URL query style format, the string is stored on the database.
-(Exemple : blinkingFrequency=120&unit=ms)
+(Example : blinkingFrequency=120&unit=ms)
  
 As a consequence we recommend adding a myForm function to display the configuration form.
 
@@ -75,9 +75,9 @@ function myFrom($args){
  }
 ```
 
-### B - Simple exemple
+### B - Simple example
 
-Let's make a simple config.php exemple for an application which will blink a ledgroup at a particular frequency. We will need to input for this application during configuration:
+Let's make a simple config.php example for an application which will blink a ledgroup at a particular frequency. We will need to input for this application during configuration:
  - a frequency (how fast led will blink)
  - a unit (how frequency is given (second or millisecond)
 We will ask for user input thanks to an input text field for frequency and an select/option for unit.
