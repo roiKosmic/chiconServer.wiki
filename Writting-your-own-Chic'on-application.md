@@ -48,9 +48,68 @@ More information [Here](https://github.com/roiKosmic/chiconCube/wiki/Chic%27on-S
 
 ## 3 - The config script
 
+### A - Basics
+
+The config script is run each time a user add your application to one of its device. It allows you to store configuration values (name/values pair) in the database. Those configuration values are per devices and per applicatin instance (one device can run the same application on different led Group). Those configuration values will be given to the exec script each time the application is executed.
+
+Your config script must at least have the configure function
+
+```php
+function configure($args){
+
+ return null;
+ or
+ return "congigure_arguments";
+}
+```
+As long as the configure function return null, the chicon application clouds recall the function config with the arguments posted by the configuration form.
+When it returns the configuration string in URL query style format, the string is stored on the database.
+(Exemple : blinkingFrequency=120&unit=ms)
+ 
+As a consequence we recommend adding a myForm function to display the configuration form.
+
+```php
+function myFrom($args){
+
+ return "HTML_CONFIGURATION_FORM";
+ }
+```
+
+### B - Simple exemple
+
+Let's make a simple config.php exemple for an application which will blink a ledgroup at a particular frequency. We will need to input for this application during configuration:
+ - a frequency (how fast led will blink)
+ - a unit (how frequency is given (second or millisecond)
+We will ask for user input thanks to an input text field for frequency and an select/option for unit.
+
+```php
+function configure($args){
+  if(isset($args['frequency']) and isset($args['unit'])){
+    //Second run, store configuration in database
+    return "frequency=".$args['frequency']."&unit=".$args['unit'];
+  }
+  //First run, display input form
+  echo myForm();
+ // Return null to recall the config function with form values
+  return null;
+}
+
+function myForm(){
+ $str = "<H4>Please enter blink frequency</H4>";
+ $str .= "<INPUT name='frequency' type='text'/>";
+ $str .= "<H4>Choose unit frequency</H4>";
+ $str .= "<SELECT name='unit'>";
+ $str .= "<OPTION value='ms'>millisecond</OPTION>";
+ $str .= "<OPTION value='s'>second</OPTION>";
+ $str .= "</SELECT>";
+ return $str;
+}
+
+```
+
 ## 4 - The exec script
 
-## 5 - Reviewing an example (Demo application)
+## 5 - Reviewing an more complicated example (weather application)
 
 ## 6 - Adding your application to your own Chic'on application cloud
 
