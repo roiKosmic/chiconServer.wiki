@@ -141,9 +141,14 @@ or
 
 }
 ```
+### B - Simple exemple
 
 ## 5 - Reviewing an more complicated example (weather application)
+
+In the chiconServer repository, you will find various application config and execute scripts in /chicon/srvScript folder.
 
 ## 6 - Adding your application to your own Chic'on application cloud
 
 ## 7 - Adding your application to www.chicon.fr
+
+Publish any new application to the chiconApplication repository via a pull request.
