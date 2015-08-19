@@ -126,7 +126,11 @@ function executete($args){
  return array();
 }
 ```
-
+The returned arrays depends on number of LedGroup managed by the application. Type of each led Group.
+Example of an array returned by the application described by the xml given in example at section 2:
+```php
+array(0=>array("id"=> 1,"value"=>array($red_value,$green_value,$blue_value)),1=>array("id"=>2,"value"=> array($blink_frequency)));
+```
 
 ```php
 function ledSelected($led,$args=null){
