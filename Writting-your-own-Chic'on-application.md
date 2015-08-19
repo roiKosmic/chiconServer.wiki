@@ -109,6 +109,35 @@ function myForm(){
 
 ## 4 - The exec script
 
+### A - Basics
+
+The exec script is run frequently (on application frequency parameter - look at xml). The Chic'on device triggered the execute function. The functions return an arry of LEDGroup values.
+
+The exec script must contain at least the two following functions:
+ * execute($args) : function triggered by the Chic'on device frequently (frequency defined per application)
+ * ledSelected($led,$args=null) : function called if user select a ledGroup belonging to this application. 
+
+The ledSelected function returns null if you do not want to update the config arguments. Otherwise you return a new query string that will be stored in the database.
+When the ledSelected function is triggered, the Chic'on application cloud call the execute function just after. As a consequence, after the led selection process, your device will receive the new ledGroup values.
+
+```php
+function executete($args){
+
+ return array();
+}
+```
+
+
+```php
+function ledSelected($led,$args=null){
+
+ return null;
+or 
+ return "congigure_arguments";
+
+}
+```
+
 ## 5 - Reviewing an more complicated example (weather application)
 
 ## 6 - Adding your application to your own Chic'on application cloud
