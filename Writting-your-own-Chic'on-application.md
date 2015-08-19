@@ -27,10 +27,10 @@ The xml file describes all the information of your application. It must have the
    <application name=myApplication frequency=600000 icon="myApp.png"  cfg="config_myapp.php" exec="run_myapp.php">   
       <description>My first Chic'on application</description>   
        <ledGroupList>
-            <ledGroup id=1 type="LTYPE_FADDING">
+            <ledGroup id=1 type="LTYPE_FADDING" name="myRGB ledGroup">
                 <description>RGB led to indicate blablabla</description>
             </ledGroup>
-            <ledGroup id=2 type="LTYPE_BLINKING">
+            <ledGroup id=2 type="LTYPE_BLINKING" name="my blinking LedGroup">
                 <description>Blink led to indicate blablabla</description>
             </ledGroup>
        </ledGroupList>
@@ -149,6 +149,54 @@ In the chiconServer repository, you will find various application config and exe
 
 ## 6 - Adding your application to your own Chic'on application cloud
 
+For the moment, I did not have created a script installing the application based on the required files and xml yet.
+So you will need to modify directly the database and copy and paste files to the right location.
+
+### Database modification
+
+You must modify the following tables - exemple values are given for application described in xml (section 2)
+
+ * service_list : Instert a new line, required fields are
+srvGlobalId : auto increment field
+common_name: myApplication
+icon: css/images/myApp.png
+description: My first Chic'on application
+exec_script: srvScript/exec_myApp.php
+config_script: srvScript/config_myApp.php
+exec_freq: 600000 
+
+When inserted, write down the srvGlobalId.
+
+* led_service_list : Insert a line per ledGroup.
+First ledGroup: 
+id: auto increment field
+id_led_service: 1
+id_service: srvGlobalId you writed down
+led_type: 3 (Look at the led_type table, id=3  is LTYPE_FADDING led)
+common_name: myRGB ledGroup
+description: RGB led to indicate blablabla
+
+Second ledGroup:
+id: auto increment field
+id_led_service: 2
+id_service: srvGlobalId you writed down
+led_type: 4 (Look at the led_type table, id=4  is LTYPE_BLINKING led)
+common_name: myBlinking ledGroup
+description: Blinking led to indicate blablabla
+
+### File location
+
+* copy your icon file in /chicon/webSite/css/images folder
+* copy your exec_script in /chicon/srvScript folder
+* copy your config script in /chicon/srvSript folder
+
 ## 7 - Adding your application to www.chicon.fr
 
-Publish any new application to the chiconThirdPartyApplication repository. I will add them after a period of test and final validation.
+Publish any new application to the chiconThirdPartyApplication repository.
+Each application must be a folder with all needed files in it:
+* config script file
+* exec script file
+* xml file
+* icon file
+
+ I will add them in the public Chic'on application cloud after a period of test and final validation.
