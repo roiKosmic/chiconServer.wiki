@@ -151,4 +151,4 @@ In the chiconServer repository, you will find various application config and exe
 
 ## 7 - Adding your application to www.chicon.fr
 
-Publish any new application to the chiconApplication repository via a pull request.
+Publish any new application to the chiconThirdPartyApplication repository. I will add them after a period of test and final validation.
