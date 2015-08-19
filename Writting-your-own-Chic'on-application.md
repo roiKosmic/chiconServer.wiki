@@ -167,22 +167,22 @@ exec_freq: 600000
 
 When inserted, write down the srvGlobalId.
 
-* led_service_list : Insert a line per ledGroup.
-First ledGroup: 
-id: auto increment field
-id_led_service: 1
-id_service: srvGlobalId you writed down
-led_type: 3 (Look at the led_type table, id=3  is LTYPE_FADDING led)
-common_name: myRGB ledGroup
-description: RGB led to indicate blablabla
+* led_service_list : Insert a line per ledGroup.  
+First ledGroup:   
+id: auto increment field  
+id_led_service: 1  
+id_service: srvGlobalId you writed down  
+led_type: 3 (Look at the led_type table, id=3  is LTYPE_FADDING led)  
+common_name: myRGB ledGroup  
+description: RGB led to indicate blablabla  
 
-Second ledGroup:
-id: auto increment field
-id_led_service: 2
-id_service: srvGlobalId you writed down
-led_type: 4 (Look at the led_type table, id=4  is LTYPE_BLINKING led)
-common_name: myBlinking ledGroup
-description: Blinking led to indicate blablabla
+Second ledGroup:  
+id: auto increment field  
+id_led_service: 2  
+id_service: srvGlobalId you writed down  
+led_type: 4 (Look at the led_type table, id=4  is LTYPE_BLINKING led)  
+common_name: myBlinking ledGroup  
+description: Blinking led to indicate blablabla  
 
 ### File location
 
