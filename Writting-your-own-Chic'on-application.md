@@ -156,14 +156,14 @@ So you will need to modify directly the database and copy and paste files to the
 
 You must modify the following tables - exemple values are given for application described in xml (section 2)
 
- * service_list : Instert a new line, required fields are
-srvGlobalId : auto increment field
-common_name: myApplication
-icon: css/images/myApp.png
-description: My first Chic'on application
-exec_script: srvScript/exec_myApp.php
-config_script: srvScript/config_myApp.php
-exec_freq: 600000 
+ * service_list : Instert a new line, required fields are  
+srvGlobalId : auto increment field  
+common_name: myApplication  
+icon: css/images/myApp.png  
+description: My first Chic'on application  
+exec_script: srvScript/exec_myApp.php  
+config_script: srvScript/config_myApp.php  
+exec_freq: 600000   
 
 When inserted, write down the srvGlobalId.
 
