@@ -121,7 +121,7 @@ The ledSelected function returns null if you do not want to update the config ar
 When the ledSelected function is triggered, the Chic'on application cloud call the execute function just after. As a consequence, after the led selection process, your device will receive the new ledGroup values.
 
 ```php
-function executete($args){
+function execute($args){
 
  return array();
 }
@@ -142,6 +142,36 @@ or
 }
 ```
 ### B - Simple exemple
+
+Let's keep our example of the blinking LED we took for the config script section.
+Our exec script will just retrieve the two args (unit and frequency), if unit is in second it will convert in millisecond and return the array.
+Let's say a led selection will multiply the frequency (slower down) the on/off blinking frequency.
+The code will look like :
+
+```php
+function execute($args){
+     //Retrieving configuration arguments
+     parse_str($args,$arr);
+     $freq = $arr['frequency'];	
+     $unit = $arr['unit'];
+     if($unit=="s"){
+     //Conversion in ms
+        $freq = $freq*1000;
+     }
+     return  array(0=>array("id"=> 1,"value"=>array($freq)));      
+}
+
+function ledSelected($led,$args=null){
+   if($args!=null){ 
+      parse_str($args,$arr);
+      $freq = $arr['frequency'];	
+      $unit = $arr['unit'];
+      $freq = 2*$freq;
+      return "frequency=".$freq."&unit=".$unit;
+   }
+   return null;
+}
+```
 
 ## 5 - Reviewing an more complicated example (weather application)
 
